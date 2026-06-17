@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build and Run Tiger Hunting Game",
+			"type": "shell",
+			"command": "cd c:\\Users\\HALIM\\tiger-hunting-game && powershell -Command \"$javaHome = (Get-Command java -ErrorAction Stop).Source | Split-Path -Parent | Split-Path -Parent; $javac = Join-Path $javaHome 'bin' 'javac.exe'; if (Test-Path $javac) { Write-Host 'Found javac at:' $javac; $classPath = 'target/classes'; foreach ($jar in Get-ChildItem 'target/lib/*.jar' -ErrorAction SilentlyContinue) { $classPath += ';' + $jar.FullName }; & $javac -cp $classPath -d target/classes -sourcepath src/main/java src/main/java/com/tigerhunting/view/BoardPanel.java 2>&1; if ($LASTEXITCODE -eq 0) { Write-Host 'Compilation successful'; } else { Write-Host 'Compilation failed'; } } else { Write-Host 'javac not found'; }\"",
+			"group": "build"
+		}
+	]
+}
